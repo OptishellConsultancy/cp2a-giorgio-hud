@@ -1,2 +1,5 @@
 dongle-backup-*.json
 __pycache__/
+box-*.txt
+app/build/
+app/debug.keystore
