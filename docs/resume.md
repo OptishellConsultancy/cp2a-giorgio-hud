@@ -12,6 +12,23 @@ the first step (a listen-only logger):
 [spec](superpowers/specs/2027-01-01-knob-logger-design.md),
 [plan](superpowers/plans/2027-01-01-knob-logger.md).
 
+## Alternative being considered: Raspberry Pi 5, camera and scrcpy
+
+No wiring tap. Nothing here is tested.
+
+- A Pi 5, hidden in the storage compartment behind the knob, watches the hand on the
+  knob with a camera and sends tilts with `adb shell input keyevent`.
+- A small USB touchscreen on the Pi shows the box with
+  [scrcpy](https://github.com/Genymobile/scrcpy) over wireless ADB and sends touches
+  back. This replaces the idea of a second camera watching the car's screen.
+- Two cameras on the Pi already work (set up for depth). First knob test: record rest,
+  right, up and down with the hand on the knob, and see if they can be told apart.
+- Before buying a screen: with Android Auto showing, run `scrcpy` on the Mac
+  (`brew install scrcpy`). Does Android Auto appear and respond to clicks? (verify)
+- Still to check: the Pi staying connected to the box in the car (box hotspot, verify),
+  finding the new ADB port after a reboot, heat in the closed compartment, and whether
+  the touchscreen needs HDMI as well as USB.
+
 ## Next session, over wireless ADB
 
 Do this parked. First test: does a key press reach Android Auto at all?
@@ -52,3 +69,5 @@ Back does, so note whether it is switched on.
 - Aftermarket MMI interface boxes: no seller page checked claims tilt or Back works,
   and some send audio through AUX.
 - The embedded-Linux CP2A dongle pages and tools: a different device from this box.
+
+Parts question answered (2027-01-01): no 3.3 V level shifter needed; list is in the knob logger design, "Hardware". In-car use also needs a 12 V to 5 V converter (verify rating). Next step unchanged: key event test above.
