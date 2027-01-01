@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-29T22:05:10.776Z",
+  "project": "cp2a-giorgio-hud",
+  "session": "3a77bee8",
+  "headline": "Fullscreen Android Auto + live telemetry HUD, 2018 Giulia, via Carlinkit dongle. Fix knob tilt, Back, audio; new DSP mus",
+  "summary": null,
+  "taskDescription": "Fullscreen Android Auto + live telemetry HUD, 2018 Giulia, via Carlinkit dongle. Fix knob tilt, Back, audio; new DSP must not be limited by dongle.",
+  "currentStatus": "Mac test steps + bash script pushed to private repo main, so user can test (Mac only). Never run on Mac or dongle; signatures matched Python with stand-in md5/curl. DSP question answered from web research. Waiting on user's test output.",
+  "keyDecisions": [
+    "Decision: settings script before custom firmware — Reason: no known cause for tilt/Back; flashing risks brick/activation lock",
+    "Decision: confirm model from unit before any flash — Reason: ludwig-v lists 4.0=U2AW, 5.0=U2AC; handover 4.0/2air/U2AC looks mixed",
+    "Decision: tools/dongle.sh (bash, curl, md5) alongside dongle.py — Reason: user only has Mac; no installs needed",
+    "Decision: DSP (Phoenix Gold ZDA4.8) does not constrain dongle — Reason: fed from factory head unit speaker wires; limits are wireless compression and head-unit tone shaping"
+  ],
+  "userContribution": "Stated Mac-only; asked for new file beside README and git push; will test; raised new DSP concern.",
+  "userDecisions": [],
+  "failedApproaches": [],
+  "blockers": null,
+  "modifiedFiles": [
+    "MAC-TEST.md: new, paste-in read-only test steps",
+    "tools/dongle.sh: new, Mac settings read/set script",
+    "README.md, tools/dongle.py, .gitignore: first commit, pushed"
+  ],
+  "implicitRules": [
+    "Sister repo at D:\\REPOS\\AlfaRomeo-ETM (public, OptishellConsultancy)",
+    "Mark unverified facts as verify",
+    "User can only use a Mac for testing",
+    "CLAUDE.md, AGENTS.md, .handoff/ left uncommitted as local notes"
+  ],
+  "nextSteps": [
+    "Get user's MAC-TEST.md output (Wi-Fi names/passwords removed); interpret current settings",
+    "Knob Mode ALL in web page, test tilt and Back, reread saved value",
+    "Confirm model U2AW vs U2AC, fix README hardware table",
+    "DSP setup: check phone app connects before fitting; flat head-unit tone; compare wireless vs wired AA",
+    "Check Dynamic Sounds reply re ZDT-QL1 harness and fused power feed, if user asks"
+  ],
+  "keywords": [
+    "carlinkit",
+    "mac-test",
+    "dongle.sh",
+    "dsp",
+    "zda4.8",
+    "knob mode",
+    "back button",
+    "u2aw"
+  ]
+}
