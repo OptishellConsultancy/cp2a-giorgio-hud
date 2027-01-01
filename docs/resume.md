@@ -29,6 +29,22 @@ No wiring tap. Nothing here is tested.
   finding the new ADB port after a reboot, heat in the closed compartment, and whether
   the touchscreen needs HDMI as well as USB.
 
+## Alternative being considered: ring magnet and 3-axis Hall sensor
+
+Reads knob tilt with no wiring tap and no camera. Nothing here is tested.
+
+- A ring magnet (magnetised top to bottom) around the knob, and a
+  [TLV493D](https://www.infineon.com/part/TLV493D-A1B6) sensor held still beside the
+  knob's base, on an ESP32 (I²C, 3.3 V; Arduino library "XENSIV TLx493D").
+- Idea: turning the knob should leave the field about the same, while a tilt moves the
+  magnet nearer to or farther from the sensor. (verify)
+- Bench test first: log the three readings for rest, tilt right, up, down, press and
+  turning. Only design a holder if they can be told apart.
+- Open: does a tilt move the magnet far enough; holding the sensor without glue; the
+  ring not getting in the way; ESP32 key presses reaching Android Auto.
+- Not this: an AS5600 encoder in a cap on the knob. It reads rotation, not tilt, and
+  if the cap holds the sensor, sensor and magnet turn together and read nothing.
+
 ## Next session, over wireless ADB
 
 Do this parked. First test: does a key press reach Android Auto at all?
